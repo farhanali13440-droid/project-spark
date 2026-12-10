@@ -114,9 +114,9 @@ function CheckoutPage() {
     const res = paySchema.safeParse(Object.fromEntries(fd));
     const errs: Errors = {};
     if (!res.success) for (const i of res.error.issues) errs[i.path[0] as keyof Errors] ??= i.message;
-    if (!file || file.size === 0) errs.screenshot = "Please upload your payment screenshot";
-    else if (!file.type.startsWith("image/")) errs.screenshot = "Screenshot must be an image";
-    else if (file.size > 5 * 1024 * 1024) errs.screenshot = "Image must be under 5 MB";
+    if (!file || file.size === 0) errs.screenshot = "Please upload a screenshot of your bank transfer.";
+    else if (!["image/jpeg", "image/png", "image/webp", "image/gif", "image/heic", "image/heif"].includes(file.type.toLowerCase())) errs.screenshot = "Please upload a JPG, PNG, WebP, GIF, or HEIC image.";
+    else if (file.size > 5 * 1024 * 1024) errs.screenshot = "This image is larger than 5 MB. Please choose a smaller file.";
     setErrors(errs);
     if (!res.success || Object.keys(errs).length || !file) return;
 
@@ -292,7 +292,10 @@ function CheckoutPage() {
                     {fileName ? <CheckCircle2 className="h-5 w-5 text-primary" /> : <Upload className="h-5 w-5" />}
                     <span className="truncate">{fileName || "Tap to upload (image, max 5 MB)"}</span>
                   </span>
-                  <input name="screenshot" type="file" accept="image/*" className="sr-only" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? "")} />
+                  <input name="screenshot" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" className="sr-only" onChange={(e) => {
+                    setFileName(e.target.files?.[0]?.name ?? "");
+                    setErrors((current) => ({ ...current, screenshot: undefined }));
+                  }} />
                   <Err msg={errors.screenshot} />
                 </label>
                 {errors.form && <p role="alert" aria-live="polite" className="rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm font-medium text-destructive">{errors.form} If the problem continues, please check your connection and try again.</p>}
