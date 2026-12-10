@@ -94,10 +94,30 @@ function Index() {
     </section>
 
     {/* 2. Why attend */}
-    <section className="py-16 sm:py-20"><div className="mx-auto max-w-6xl px-5"><SectionHead label="WHY THIS WEBINAR MATTERS" title="Your Health Deserves More Than Guesswork" text="When health concerns persist and answers are unclear, knowing what questions to ask and what information to seek can make a difference." /><p className="mx-auto mt-5 max-w-3xl text-center text-muted-foreground">This educational webinar will help you explore important health topics and develop a better understanding of your health-related concerns.</p><div className="mt-10 grid gap-6 md:grid-cols-3">{benefits.map(({ icon: Icon, title, text }) => <div key={title} className="rounded-lg border border-border bg-card p-6"><Icon className="h-7 w-7 text-primary" /><h3 className="mt-5 text-lg font-bold">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{text}</p></div>)}</div><div className="mt-8 text-center"><p className="font-bold">Your health journey starts with knowledge.</p><Cta className="mt-5">Register Now — {PAYMENT_AMOUNT}</Cta></div></div></section>
+    <section className="py-14 sm:py-16"><div className="mx-auto max-w-6xl px-5">
+      <SectionHead label="WHY THIS WEBINAR MATTERS" title="Understand Health Topics with More Clarity" text="Health information can feel confusing. This webinar brings important topics together in one educational session, helping you understand key ideas and prepare better questions for healthcare professionals." />
+      <p className="mt-3 text-center text-sm font-medium text-primary">Har topic ko asan aur clear tareeqay se samjhaya jayega.</p>
+      <div className="mt-8 grid gap-4 md:grid-cols-3">{[
+        { icon: Stethoscope, title: "Understand Important Health Topics", text: "Explore a range of health subjects and learn the key points in clear, simple language." },
+        { icon: FlaskConical, title: "Learn About Health Testing", text: "Understand basic information about food allergy and heavy metal testing, including why context matters." },
+        { icon: Sparkles, title: "Ask More Informed Questions", text: "Build your understanding and prepare questions to discuss with qualified healthcare professionals." },
+      ].map(({ icon: Icon, title, text }) => <div key={title} className="rounded-lg border border-border bg-card p-5"><Icon className="h-6 w-6 text-primary" /><h3 className="mt-3 font-bold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{text}</p></div>)}</div>
+    </div></section>
 
     {/* 3. What you'll discover */}
-    <section id="learn" className="bg-secondary/50 py-16 sm:py-20"><div className="mx-auto max-w-6xl px-5"><SectionHead label="WHAT YOU'LL DISCOVER" title="Explore the Health Topics That Matter" text="Gain a better understanding of important health topics, explore common concerns, and learn what questions to discuss with qualified healthcare professionals." /><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{topics.map(({ icon: Icon, title, text }, i) => <div key={title} className="rounded-lg border border-border bg-card p-6"><div className="flex items-center justify-between"><span className="font-display text-2xl font-bold text-primary">{String(i + 1).padStart(2, "0")}</span><Icon className="h-6 w-6 text-primary" /></div><h3 className="mt-4 font-display text-xl font-bold">{title}</h3><p className="mt-3 text-sm text-muted-foreground">{text}</p></div>)}</div><div className="mt-8 flex justify-center"><Cta>Explore These Topics — Register for {PAYMENT_AMOUNT}</Cta></div></div></section>
+    <section id="learn" className="bg-secondary/50 py-14 sm:py-16"><div className="mx-auto max-w-6xl px-5">
+      <SectionHead label="WHAT YOU'LL DISCOVER" title="Explore 7 Important Health Topics" text="Get a clear introduction to each topic and learn what questions may be useful to discuss with a healthcare professional." />
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[
+        { icon: HeartPulse, title: "Cancer", text: "Explore key health information and important questions around cancer." },
+        { icon: Activity, title: "Digestive Disorders", text: "Learn about common digestive health concerns and why ongoing symptoms need proper attention." },
+        { icon: HelpCircle, title: "When Doctors Haven't Found the Answers", text: "Consider ways to approach unresolved health concerns and prepare questions for further discussion." },
+        { icon: Baby, title: "Autism", text: "Learn basic information about autism and developmental health." },
+        { icon: Sparkles, title: "PCOS", text: "Understand the basics of polycystic ovary syndrome (PCOS) and women's health." },
+        { icon: Wheat, title: "Food Allergy Testing", text: "Explore what food allergy testing is and why choosing suitable tests matters." },
+        { icon: FlaskConical, title: "Heavy Metal Testing", text: "Learn the basics of heavy metal testing and why results need the right context." },
+      ].map(({ icon: Icon, title, text }, i) => <div key={title} className="rounded-lg border border-border bg-card p-5"><div className="flex items-center justify-between"><span className="font-display text-xl font-bold text-primary">{String(i + 1).padStart(2, "0")}</span><Icon className="h-5 w-5 text-primary" /></div><h3 className="mt-3 font-display text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></div>)}</div>
+      <div className="mt-8 text-center"><Cta>Register Now for PKR 499</Cta></div>
+    </div></section>
 
     {/* 4. Is this webinar for you? */}
     <section className="py-16 sm:py-20"><div className="mx-auto max-w-6xl px-5">
