@@ -1,5 +1,6 @@
 import logoAsset from "@/assets/academy-logo.jpg.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import {
@@ -14,7 +15,7 @@ import {
   Video,
   Wallet,
 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { submitPaymentRegistration } from "@/lib/checkout.functions";
 import { PAYMENT_AMOUNT, PAYMENT_METHODS } from "@/lib/payment-config";
 import { WebinarSchedule } from "@/components/WebinarSchedule";
 import { track, markRegistrationComplete, WEBINAR_VALUE, WEBINAR_NAME } from "@/lib/meta-pixel";
@@ -75,6 +76,7 @@ function CheckoutPage() {
   const [errors, setErrors] = useState<Errors>({});
   const [loading, setLoading] = useState(false);
   const [fileName, setFileName] = useState("");
+  const submitRegistration = useServerFn(submitPaymentRegistration);
 
   useEffect(() => {
     void track("InitiateCheckout", { ...WEBINAR_VALUE, content_name: WEBINAR_NAME, content_type: "product" });
@@ -119,23 +121,25 @@ function CheckoutPage() {
     if (!res.success || Object.keys(errs).length || !file) return;
 
     setLoading(true);
-    const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-    const path = `${crypto.randomUUID()}.${ext}`;
-    const up = await supabase.storage.from("payment-screenshots").upload(path, file, { contentType: file.type });
-    if (up.error) {
-      setLoading(false);
-      setErrors({ form: "Upload failed. Please try again." });
-      return;
+    const payload = new FormData();
+    payload.set("full_name", details.full_name);
+    payload.set("whatsapp", details.whatsapp);
+    payload.set("email", details.email);
+    payload.set("city", details.city);
+    if (details.learn_goal) payload.set("learn_goal", details.learn_goal);
+    payload.set("method", res.data.method);
+    payload.set("transaction_id", res.data.transaction_id);
+    payload.set("screenshot", file);
+
+    let result: { ok: true } | { ok: false; error: string };
+    try {
+      result = await submitRegistration({ data: payload });
+    } catch {
+      result = { ok: false, error: "Could not submit. Please try again." };
     }
-    const { error } = await supabase.from("payments").insert({
-      ...details,
-      learn_goal: details.learn_goal || null,
-      ...res.data,
-      screenshot_path: path,
-    });
     setLoading(false);
-    if (error) {
-      setErrors({ form: "Could not submit. Please try again." });
+    if (!result.ok) {
+      setErrors({ form: result.error });
       return;
     }
     void track("CompleteRegistration", { ...WEBINAR_VALUE, content_name: WEBINAR_NAME });
