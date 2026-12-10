@@ -153,21 +153,22 @@ function Index() {
     </div></section>
 
     {/* 6. Your opportunity to learn */}
-    <section className="py-16 sm:py-20"><div className="mx-auto max-w-6xl px-5">
-      <SectionHead label="YOUR OPPORTUNITY TO LEARN" title="Invest in Your Health Knowledge for Just PKR 499" text="Get access to an educational webinar covering important health topics, helping you better understand health concerns and make more informed decisions." />
-      <div className="mx-auto mt-10 grid max-w-4xl gap-10 md:grid-cols-[1fr_320px] md:items-center">
+    <section className="py-14 sm:py-16"><div className="mx-auto max-w-6xl px-5">
+      <SectionHead label="YOUR WEBINAR ACCESS" title="What You'll Get for PKR 499" text="Your registration includes access to the educational webinar and its learning community." />
+      <div className="mx-auto mt-9 grid max-w-4xl gap-8 md:grid-cols-[1fr_340px] md:items-center">
         <div>
           <h3 className="text-xl font-bold">What You'll Get</h3>
-          <ul className="mt-6 space-y-5">
-            {[{title:"Educational Webinar Access",text:"Explore important health topics in one learning session."},{title:"Insights Into 7 Important Health Topics",text:"Learn about cancer, digestive disorders, unresolved health concerns, autism, PCOS, food allergy testing, and heavy metal testing."},{title:"Practical Health Awareness",text:"Develop a better understanding of health information and questions to discuss with healthcare professionals."},{title:"WhatsApp Community Access",text:"Join the webinar community to receive important announcements and joining instructions."}].map(item => <li key={item.title} className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-primary" /><div><h4 className="font-bold">{item.title}</h4><p className="mt-1 text-sm text-muted-foreground">{item.text}</p></div></li>)}
+          <ul className="mt-5 space-y-5">
+            {[{title:"Educational Webinar Access",text:"Join the live webinar and explore important health topics in one learning session."},{title:"Insights Into 7 Important Health Topics",text:"Learn about cancer, digestive disorders, unresolved health concerns, autism, PCOS, food allergy testing, and heavy metal testing."},{title:"Practical Health Awareness",text:"Build your understanding of health information and questions you can discuss with healthcare professionals."},{title:"WhatsApp Community Access",text:"Receive important webinar announcements and community joining instructions."}].map(item => <li key={item.title} className="flex items-start gap-3"><CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-primary" /><div><h4 className="font-bold">{item.title}</h4><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.text}</p></div></li>)}
           </ul>
         </div>
-        <div className="rounded-xl border border-border bg-card p-7 text-center shadow-sm">
+        <div className="rounded-xl border border-border bg-card p-6 text-center shadow-sm sm:p-7">
           <p className="text-sm font-bold uppercase tracking-wide text-primary">YOUR REGISTRATION FEE</p>
-          <div className="mt-5 flex items-center justify-center gap-3"><span className="text-xl text-muted-foreground line-through">PKR 999</span><span className="font-display text-4xl font-bold text-primary">PKR 499</span></div>
-          <WebinarSchedule centered />
-          <Cta className="mt-7 w-full">Get Access for PKR 499</Cta>
-          <p className="mt-4 text-xs text-muted-foreground">Click below to continue to checkout and complete your registration.</p>
+          <div className="mt-4 flex items-center justify-center gap-3"><span className="text-xl text-muted-foreground line-through">PKR 999</span><span className="font-display text-4xl font-bold text-primary">PKR 499</span></div>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Sirf PKR 499 mein webinar access aur WhatsApp community joining instructions milengi.</p>
+          <div className="mt-5 rounded-lg bg-secondary/60 p-4"><WebinarSchedule centered /></div>
+          <Cta className="mt-6 w-full">Get Access for PKR 499</Cta>
+          <p className="mt-3 text-xs leading-relaxed text-muted-foreground">Checkout par apni details aur payment complete karein.</p>
         </div>
       </div>
     </div></section>
