@@ -65,18 +65,31 @@ function Index() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur"><div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3"><Brand /><Cta className="px-4 text-sm">Join for {PAYMENT_AMOUNT}</Cta></div></header>
 
     {/* 1. Hero */}
-    <section className="border-b border-border">
-      <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16">
-        <p className="flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-primary"><MonitorPlay className="h-4 w-4" />EXCLUSIVE HEALTH EDUCATION WEBINAR</p>
-        <h1 className="mt-5 max-w-4xl font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">How to Take Control of Your Health Without Relying on Endless Medications</h1>
-        <p className="mt-5 max-w-2xl text-lg text-muted-foreground">Understand complex health concerns, explore important health topics, and learn how to make more informed decisions about your health.</p>
-        <WebinarSchedule />
-        <p className="mt-7 font-bold">IN THIS WEBINAR, WE'LL EXPLORE:</p>
-        <div className="mt-4 flex max-w-3xl flex-wrap gap-x-5 gap-y-3">
-          {["Cancer & Digestive Disorders", "PCOS & Autism", "Food Allergy & Heavy Metal Testing", "When Doctors Haven't Found the Answers"].map(item => <span key={item} className="flex items-center gap-2 text-sm font-semibold"><CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />{item}</span>)}
+    <section className="border-b border-border bg-gradient-to-br from-background via-background to-secondary/60">
+      <div className="mx-auto max-w-6xl px-5 py-8 sm:py-11">
+        <div className="grid items-center gap-7 lg:grid-cols-[1fr_0.9fr] lg:gap-12">
+          <div>
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary sm:text-sm"><MonitorPlay className="h-4 w-4" />EXCLUSIVE HEALTH EDUCATION WEBINAR</p>
+            <h1 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Understand Your Health and Make More Informed Decisions</h1>
+            <p className="mt-3 max-w-xl text-base text-muted-foreground sm:text-lg">Explore important health topics, understand complex health concerns, and learn what questions to discuss with healthcare professionals.</p>
+            <p className="mt-2 text-sm font-medium text-primary">Sehat ke sawalon ke clear jawab, asan alfaaz mein samjhein.</p>
+            <p className="mt-5 font-bold">IN THIS WEBINAR, WE'LL EXPLORE:</p>
+            <div className="mt-3 flex max-w-3xl flex-wrap gap-x-4 gap-y-2">
+              {["Cancer & Digestive Disorders", "PCOS & Autism", "Food Allergy & Heavy Metal Testing", "When Doctors Haven't Found the Answers"].map(item => <span key={item} className="flex items-center gap-2 text-sm font-semibold"><CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />{item}</span>)}
+            </div>
+          </div>
+          <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+            <div className="rounded-xl bg-secondary/60 p-4">
+              <WebinarSchedule centered />
+            </div>
+            <div className="mt-5 text-center">
+              <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">WEBINAR REGISTRATION</p>
+              <p className="mt-1 font-display text-4xl font-bold text-primary">PKR 499</p>
+              <Cta className="mt-4 w-full">Register Now for PKR 499</Cta>
+              <p className="mt-3 text-sm text-muted-foreground">Button par click karein aur apni registration complete karein.</p>
+            </div>
+          </div>
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-6"><div><p className="font-display text-3xl font-bold text-primary">WEBINAR ACCESS: {PAYMENT_AMOUNT}</p></div><Cta>Register Now — {PAYMENT_AMOUNT}</Cta></div>
-        <p className="mt-5 text-sm text-muted-foreground">Click below to continue to checkout and secure your spot.</p>
       </div>
     </section>
 
