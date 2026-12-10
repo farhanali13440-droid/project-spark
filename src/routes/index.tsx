@@ -120,17 +120,17 @@ function Index() {
     </div></section>
 
     {/* 4. Is this webinar for you? */}
-    <section className="py-16 sm:py-20"><div className="mx-auto max-w-6xl px-5">
-      <SectionHead label="IS THIS WEBINAR FOR YOU?" title="Take a More Informed Approach to Your Health" text="This webinar is designed for people who want to better understand important health topics and explore reliable ways to learn more about their health concerns." />
-      <h3 className="mt-10 text-center text-xl font-bold">This Webinar May Be Right for You If:</h3>
-      <div className="mx-auto mt-6 grid max-w-4xl gap-4 sm:grid-cols-2">{audience.map(({ title, text }, i) => <div key={title} className="rounded-lg border border-border bg-card p-6"><div className="flex items-start gap-4"><span className="font-display text-2xl font-bold text-primary">{String(i + 1).padStart(2, "0")}</span><div><h4 className="font-bold">{title}</h4><p className="mt-2 text-sm text-muted-foreground">{text}</p></div></div></div>)}</div>
-      <div className="mt-10 text-center"><h3 className="font-display text-2xl font-bold">Start Your Health Education Journey Today</h3><p className="mt-3 text-muted-foreground">Join the webinar for <strong className="text-foreground">{PAYMENT_AMOUNT}</strong>.</p><Cta className="mt-5">Register Now — {PAYMENT_AMOUNT}</Cta></div>
+    <section className="py-14 sm:py-16"><div className="mx-auto max-w-6xl px-5">
+      <SectionHead label="IS THIS WEBINAR FOR YOU?" title="Who Can Benefit From This Webinar?" text="This session is for people who want to understand important health topics and learn more about questions related to their health." />
+      <p className="mt-3 text-center text-sm font-medium text-primary">Agar aap apni sehat ko behtar samajhna chahte hain, ye webinar aap ke liye hai.</p>
+      <h3 className="mt-9 text-center text-lg font-bold">This Webinar May Be Right for You If:</h3>
+      <div className="mx-auto mt-5 grid max-w-4xl gap-3 sm:grid-cols-2">{audience.map(({ title, text }, i) => <div key={title} className="flex items-start gap-4 rounded-lg border border-border bg-card p-5"><span className="font-display text-xl font-bold text-primary">{String(i + 1).padStart(2, "0")}</span><div className="min-w-0"><h4 className="font-semibold">{title}</h4><p className="mt-1 text-sm leading-relaxed text-muted-foreground">{text}</p></div></div>)}</div>
     </div></section>
 
     {/* 5. Meet your webinar host */}
-    <section className="bg-secondary/50 py-16 sm:py-20"><div className="mx-auto max-w-6xl px-5">
-      <SectionHead label="MEET YOUR WEBINAR HOST" title="Learn From Dr. Adeel Anwar" text="Get a fresh perspective on important health topics and develop a better understanding of the questions surrounding your health." />
-      <div className="mx-auto mt-10 grid max-w-5xl gap-8 md:grid-cols-[340px_1fr] md:items-start lg:grid-cols-[420px_1fr] lg:gap-12">
+    <section className="bg-secondary/50 py-14 sm:py-16"><div className="mx-auto max-w-6xl px-5">
+      <SectionHead label="MEET YOUR WEBINAR HOST" title="Meet Dr. Adeel Anwar" text="Learn from his background in scientific research, education, entrepreneurship, and holistic health." />
+      <div className="mx-auto mt-9 grid max-w-5xl gap-8 md:grid-cols-[320px_1fr] md:items-start lg:grid-cols-[380px_1fr] lg:gap-10">
         <div>
           <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-card shadow-sm">
             <img src={speakingAsset.url} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover object-left opacity-70 blur-md" />
@@ -139,15 +139,15 @@ function Index() {
           <p className="mt-3 text-center text-sm font-semibold">Dr. Adeel Anwar — leading a live Healing Hive workshop</p>
         </div>
         <div>
-          <h3 className="font-display text-3xl font-bold">Dr. Adeel Anwar</h3>
+          <h3 className="font-display text-2xl font-bold">Dr. Adeel Anwar</h3>
           <p className="mt-2 font-semibold text-primary">Chemical Engineer, Scientific Researcher &amp; Holistic Naturopath</p>
-          <p className="mt-5 leading-relaxed text-muted-foreground">Dr. Adeel Anwar is a chemical engineer, scientific researcher, social entrepreneur, life coach, and holistic naturopath. He holds a First-Class MEng degree in Chemical Engineering with Business Management and a PhD in Chemical Engineering and Analytical Sciences from The University of Manchester, UK.</p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">With a background spanning scientific research, entrepreneurship, education, and holistic health, he is passionate about personal development, optimal health, and empowering individuals through knowledge. He is also the author of <span className="font-semibold text-foreground">The Ultimate Bioreactor: The 4 Key Factors to Optimal Health</span>, published in 2018.</p>
-          <p className="mt-4 leading-relaxed text-muted-foreground">Through his work, Dr. Adeel Anwar brings together scientific knowledge, health awareness, and personal development to encourage a more informed and holistic approach to well-being.</p>
-          <h4 className="mt-6 font-bold">What You Can Expect:</h4>
-          <ul className="mt-3 space-y-3">{["Clear explanations of important health topics.", "Educational insights into health concerns and testing.", "Guidance on asking informed questions about your health."].map(item => <li key={item} className="flex items-start gap-3 text-sm"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><span>{item}</span></li>)}</ul>
-          <p className="mt-6 font-semibold">Your health journey begins with knowledge.</p>
-          <Cta className="mt-6">Join the Webinar — {PAYMENT_AMOUNT}</Cta>
+          <p className="mt-4 leading-relaxed text-muted-foreground">Dr. Adeel Anwar is a chemical engineer, scientific researcher, social entrepreneur, life coach, and holistic naturopath. He holds a First-Class MEng degree in Chemical Engineering with Business Management and a PhD in Chemical Engineering and Analytical Sciences from The University of Manchester, UK.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">His work brings together scientific research, entrepreneurship, education, and holistic health. He is passionate about personal development, optimal health, and helping people learn through knowledge. He is also the author of <span className="font-semibold text-foreground">The Ultimate Bioreactor: The 4 Key Factors to Optimal Health</span>, published in 2018.</p>
+          <p className="mt-4 leading-relaxed text-muted-foreground">Through his work, Dr. Adeel Anwar shares scientific knowledge, health awareness, and personal development ideas to encourage a more informed and holistic approach to well-being.</p>
+          <h4 className="mt-6 font-bold">What You Can Expect</h4>
+          <ul className="mt-3 space-y-3">{["Clear explanations of important health topics.", "Educational information about health concerns and testing.", "Ideas for asking informed questions about your health."].map(item => <li key={item} className="flex items-start gap-3 text-sm"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" /><span>{item}</span></li>)}</ul>
+          <p className="mt-5 font-semibold">A clearer understanding starts with learning.</p>
+          <Cta className="mt-6">Join the Webinar for PKR 499</Cta>
         </div>
       </div>
     </div></section>
