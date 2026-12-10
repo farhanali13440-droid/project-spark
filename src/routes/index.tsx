@@ -174,39 +174,38 @@ function Index() {
     </div></section>
 
     {/* 7. Frequently asked questions */}
-    <section className="bg-secondary/50 py-16 sm:py-20"><div className="mx-auto max-w-3xl px-5">
+    <section className="bg-secondary/50 py-14 sm:py-16"><div className="mx-auto max-w-3xl px-5">
       <SectionHead label="GOT QUESTIONS? WE HAVE ANSWERS." title="Frequently Asked Questions" />
-      <div className="mt-10 divide-y divide-border">{[
-        {q:"When is the webinar?",a:<>Join us on <strong className="text-foreground">{WEBINAR_DATE_LABEL}</strong>, from <strong className="text-foreground">{WEBINAR_TIME_LABEL}</strong>.</>},
-        {q:"What is the webinar registration fee?",a:<>The registration fee is just <strong className="text-foreground">PKR 499</strong>.</>},
+      <div className="mt-7 divide-y divide-border">{[
+        {q:"When is the webinar?",a:<>The webinar is on <strong className="text-foreground">{WEBINAR_DATE_LABEL}</strong>, from <strong className="text-foreground">{WEBINAR_TIME_LABEL}</strong>.</>},
+        {q:"What is the webinar registration fee?",a:<>The registration fee is <strong className="text-foreground">PKR 499</strong>.</>},
         {q:"Which health topics will the webinar cover?",a:"The webinar will cover cancer, digestive disorders, unresolved health concerns, autism, PCOS, food allergy testing, and heavy metal testing."},
-        {q:"How can I pay the registration fee?",a:<>You can pay by <strong className="text-foreground">bank transfer</strong> to our Meezan Bank account. The account details are shown on the checkout page.</>},
-        {q:"How do I join the webinar community?",a:"After submitting your payment details and screenshot, you'll be directed to the WhatsApp community joining page."},
-        {q:"Will I receive webinar updates?",a:"Yes. The WhatsApp community will be used to share important announcements and webinar joining instructions."},
+        {q:"How can I pay the registration fee?",a:<>You can pay by <strong className="text-foreground">bank transfer</strong> to our Meezan Bank account. You will find the account details on the checkout page.</>},
+        {q:"How do I join the webinar community?",a:"After you submit your payment details and payment screenshot, you will be directed to the WhatsApp community joining page."},
+        {q:"Will I receive webinar updates?",a:"Yes. Important announcements and webinar joining instructions will be shared through the WhatsApp community."},
         {q:"Is this webinar a substitute for medical consultation?",a:"No. This is an educational webinar. It does not replace professional medical advice, diagnosis, or treatment."},
-        {q:"How do I register?",a:<>Click the <strong className="text-foreground">"Register Now — PKR 499"</strong> button on this page. You'll be redirected to the checkout page to complete your registration.</>},
-      ].map(({q,a}, i) => <details key={q} className="group py-5"><summary className="flex cursor-pointer list-none items-start gap-4 font-bold"><span className="text-primary">{i + 1}.</span><span className="flex-1">{q}</span><ChevronDown className="mt-0.5 h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180 motion-reduce:transition-none" /></summary><div className="mt-3 pl-8 leading-relaxed text-muted-foreground">{a}</div></details>)}</div>
-      <div className="mt-10 rounded-lg border border-border bg-card p-7 text-center sm:p-9"><h3 className="font-display text-2xl font-bold">Still Have Questions?</h3><p className="mt-3 text-muted-foreground">Take the first step toward expanding your health knowledge.</p><Cta className="mt-6">Register Now — PKR 499</Cta></div>
+        {q:"How do I register?",a:<>Follow these steps: <strong className="text-foreground">1.</strong> Click the <strong className="text-foreground">Register Now for PKR 499</strong> button. <strong className="text-foreground">2.</strong> Complete the checkout details. <strong className="text-foreground">3.</strong> Make your payment and submit your payment details and screenshot. <strong className="text-foreground">4.</strong> Continue to the WhatsApp community joining page.</>},
+      ].map(({q,a}, i) => <details key={q} className="group py-4 sm:py-5"><summary className="flex cursor-pointer list-none items-start gap-3 font-semibold"><span className="text-primary">{i + 1}.</span><span className="flex-1">{q}</span><ChevronDown className="mt-0.5 h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180 motion-reduce:transition-none" /></summary><div className="mt-3 pl-7 text-sm leading-relaxed text-muted-foreground">{a}</div></details>)}</div>
+      <p className="mt-5 text-center text-sm font-medium text-primary">Registration ke baad WhatsApp community ki joining instructions milengi.</p>
+      <div className="mt-8 rounded-lg border border-border bg-card p-6 text-center sm:p-8"><h3 className="font-display text-xl font-bold">Ready to Register?</h3><p className="mt-2 text-sm text-muted-foreground">Follow the checkout steps to complete your registration.</p><Cta className="mt-5">Register Now for PKR 499</Cta></div>
     </div></section>
 
     {/* 8. Final CTA */}
-    <section className="bg-primary py-16 text-primary-foreground sm:py-20"><div className="mx-auto max-w-3xl px-5 text-center">
+    <section className="bg-primary py-14 text-primary-foreground sm:py-16"><div className="mx-auto max-w-3xl px-5 text-center">
       <p className="text-sm font-bold uppercase tracking-wide">YOUR HEALTH JOURNEY STARTS HERE</p>
-      <h2 className="mt-4 font-display text-3xl font-bold sm:text-4xl">Stop Guessing. Start Understanding Your Health.</h2>
-      <p className="mt-5 opacity-90">Your health deserves attention, knowledge, and informed decisions.</p>
-      <p className="mt-3 opacity-90">Join this educational webinar to explore 7 important health topics, understand key health considerations, and learn how to have more informed conversations with healthcare professionals.</p>
-      <div className="mx-auto mt-7 max-w-xl rounded-lg bg-primary-foreground/10 p-5 text-left">
+      <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">Build Your Health Knowledge</h2>
+      <p className="mt-4 leading-relaxed opacity-90">Join this educational webinar to explore seven important health topics and learn how to have more informed conversations with healthcare professionals.</p>
+      <div className="mx-auto mt-6 max-w-xl rounded-lg bg-primary-foreground/10 p-4 text-left sm:p-5">
         <p className="text-center text-sm font-bold uppercase tracking-wide">WHAT YOU'LL EXPLORE</p>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">{["Cancer & Digestive Disorders","Unresolved Health Concerns","Autism & PCOS","Food Allergy & Heavy Metal Testing"].map(item => <li key={item} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" /><span>{item}</span></li>)}</ul>
+        <ul className="mt-4 grid gap-3 text-sm sm:grid-cols-2">{["Cancer","Digestive Disorders","When Doctors Haven't Found the Answers","Autism","PCOS","Food Allergy Testing","Heavy Metal Testing"].map(item => <li key={item} className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" /><span>{item}</span></li>)}</ul>
       </div>
-      <p className="mt-8 text-sm font-bold uppercase tracking-wide">YOUR WEBINAR ACCESS</p>
-      <div className="mt-3 flex items-center justify-center gap-3"><span className="text-xl opacity-75 line-through">PKR 999</span><span className="font-display text-4xl font-bold">PKR 499</span></div>
-      <p className="mt-4 opacity-90">Get access to the educational webinar and join the WhatsApp community for important announcements and joining instructions.</p>
-      <WebinarSchedule centered inverse />
-      <Cta className="mt-6 bg-accent text-accent-foreground hover:bg-accent/90">Register Now — PKR 499</Cta>
-      <p className="mt-4 text-sm opacity-90">Click below to continue to checkout and complete your registration.</p>
-      <p className="mt-5 text-sm font-semibold">Take the first step toward becoming a more informed health advocate.</p>
-      <p className="mt-6 text-xs opacity-80">Disclaimer: This webinar is for educational purposes only and does not replace professional medical advice, diagnosis, or treatment.</p>
+      <p className="mt-7 text-sm font-bold uppercase tracking-wide">WEBINAR REGISTRATION</p>
+      <div className="mt-3 flex flex-wrap items-center justify-center gap-3"><span className="text-xl opacity-75 line-through">PKR 999</span><span className="font-display text-4xl font-bold">PKR 499</span></div>
+      <p className="mt-3 text-sm leading-relaxed opacity-90">Your registration includes webinar access and WhatsApp community announcements and joining instructions.</p>
+      <div className="mx-auto mt-5 max-w-md rounded-lg bg-primary-foreground/10 p-4"><WebinarSchedule centered inverse /></div>
+      <Cta className="mt-6 w-full max-w-sm bg-accent text-accent-foreground hover:bg-accent/90">Register Now for PKR 499</Cta>
+      <p className="mt-3 text-sm opacity-90">Click Register, complete checkout, submit your payment details, then join the WhatsApp community.</p>
+      <p className="mt-5 text-xs leading-relaxed opacity-80">Disclaimer: This webinar is for educational purposes only and does not replace professional medical advice, diagnosis, or treatment.</p>
     </div></section>
     <footer className="border-t border-border py-10"><div className="mx-auto max-w-4xl space-y-5 px-5 text-center text-sm text-muted-foreground"><div className="flex justify-center"><Brand /></div><p></p><p>© {new Date().getFullYear()} Root-Cause Health. All rights reserved.</p></div></footer>
   </main>;
