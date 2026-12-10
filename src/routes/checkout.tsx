@@ -37,17 +37,17 @@ export const Route = createFileRoute("/checkout")({
 const WEBINAR = "Root-Cause Health Webinar";
 
 const detailsSchema = z.object({
-  full_name: z.string().trim().min(2, "Please enter your full name").max(100),
-  whatsapp: z.string().trim().regex(/^\+?[0-9\s-]{10,16}$/, "Enter a valid WhatsApp number"),
-  email: z.string().trim().email("Enter a valid email").max(255),
-  city: z.string().trim().min(2, "Please enter your city").max(100),
-  learn_goal: z.string().trim().max(1000).optional(),
+  full_name: z.string().trim().min(2, "Please enter your full name (at least 2 characters).").max(100, "Your name must be 100 characters or less."),
+  whatsapp: z.string().trim().regex(/^\+?[0-9\s-]{10,16}$/, "Enter a valid WhatsApp number, including your country code (for example, +92)."),
+  email: z.string().trim().email("Enter a valid email address.").max(255, "Your email address is too long."),
+  city: z.string().trim().min(2, "Please enter your city (at least 2 characters).").max(100, "Your city name is too long."),
+  learn_goal: z.string().trim().max(1000, "Please keep your answer under 1,000 characters.").optional(),
 });
 type Details = z.infer<typeof detailsSchema>;
 
 const paySchema = z.object({
   method: z.enum(["bank"]),
-  transaction_id: z.string().trim().min(3, "Enter the transaction ID").max(100),
+  transaction_id: z.string().trim().min(3, "Enter the transaction ID or reference number (at least 3 characters).").max(100, "The transaction ID must be 100 characters or less."),
 });
 
 type Errors = Partial<Record<"full_name" | "whatsapp" | "email" | "city" | "method" | "transaction_id" | "screenshot" | "form", string>>;
@@ -66,7 +66,7 @@ function Label({ children, optional }: { children: string; optional?: boolean | 
 }
 
 function Err({ msg }: { msg?: string | undefined }) {
-  return msg ? <span className="mt-1 block pl-2 text-sm text-destructive">{msg}</span> : null;
+  return msg ? <span role="alert" className="mt-1 block pl-2 text-sm font-medium text-destructive">{msg}</span> : null;
 }
 
 function CheckoutPage() {
@@ -179,15 +179,18 @@ function CheckoutPage() {
         </section>
 
         {step < 3 && (
-          <div className="my-8 flex items-center gap-3">
-            <span className={`rounded-full px-4 py-2 text-sm font-semibold ${step === 1 ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"}`}>
-              {step > 1 ? "✓ " : ""}1. Your Details
-            </span>
-            <span className="h-px flex-1 bg-border" />
-            <span className={`rounded-full px-4 py-2 text-sm font-semibold ${step === 2 ? "bg-primary text-primary-foreground" : "bg-card text-muted-foreground"}`}>
-              2. Payment
-            </span>
-          </div>
+          <ol aria-label="Registration steps" className="my-6 grid grid-cols-2 gap-2 sm:my-8 sm:grid-cols-4 sm:gap-3">
+            {["Your Details", "Payment", "Payment Screenshot", "Submit Registration"].map((label, index) => {
+              const complete = step === 2 && index === 0;
+              const active = step === 1 ? index === 0 : index === 1 || index === 2;
+              return (
+                <li key={label} aria-current={active ? "step" : undefined} className={`flex min-h-16 items-center gap-2 rounded-2xl border px-3 py-3 text-xs font-semibold sm:text-sm ${active ? "border-primary bg-primary text-primary-foreground" : complete ? "border-primary/30 bg-primary/5 text-primary" : "border-border bg-card text-muted-foreground"}`}>
+                  <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs ${active ? "bg-primary-foreground/15" : complete ? "bg-primary/10" : "bg-secondary"}`}>{complete ? "✓" : index + 1}</span>
+                  <span className="leading-tight">{label}</span>
+                </li>
+              );
+            })}
+          </ol>
         )}
 
         {step === 3 ? (
@@ -210,7 +213,11 @@ function CheckoutPage() {
           <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr]">
             {step === 1 ? (
               <form onSubmit={onDetails} noValidate className={`${card} space-y-5 p-6 sm:p-8`}>
-                <h2 className="font-display text-xl font-bold">Your details</h2>
+                <div>
+                  <h2 className="font-display text-xl font-bold">Your Details</h2>
+                  <p className="mt-2 text-sm text-muted-foreground">Enter your contact details to start your registration.</p>
+                  <p className="mt-1 text-sm font-medium text-primary">Apni sahi details likhein taake registration confirm ho sakay.</p>
+                </div>
                 <label className="block">
                   <Label>Full Name</Label>
                   <input name="full_name" defaultValue={details?.full_name ?? prefill.name} key={`n${prefill.name}`} className={input} />
@@ -242,12 +249,15 @@ function CheckoutPage() {
             ) : (
               <form onSubmit={onPay} noValidate className={`${card} space-y-5 p-6 sm:p-8`}>
                 <div className="flex items-center justify-between">
-                  <h2 className="font-display text-xl font-bold">Payment</h2>
+                  <h2 className="font-display text-xl font-bold">2. Payment</h2>
                   <button type="button" onClick={() => setStep(1)} className="text-sm text-primary underline">Edit details</button>
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  Send exactly <strong className="text-foreground">{PAYMENT_AMOUNT}</strong> to the bank account below, then enter your transaction ID and upload a screenshot.
-                </p>
+                <div>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    Send exactly <strong className="text-foreground">{PAYMENT_AMOUNT}</strong> to the Meezan Bank account below. Then enter your transaction ID and upload your payment screenshot.
+                  </p>
+                  <p className="mt-2 text-sm font-medium text-primary">Pehle payment karein, phir transaction ID aur screenshot submit karein.</p>
+                </div>
                 <div className="flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 px-4 py-3">
                   <Landmark className="h-5 w-5 shrink-0 text-primary" />
                   <div>
@@ -258,7 +268,7 @@ function CheckoutPage() {
                 <input type="hidden" name="method" value={method.id} />
                 <dl className="space-y-2">
                   {method.fields.map((f) => (
-                    <div key={f.label} className="flex items-center justify-between gap-3 rounded-2xl bg-secondary/60 px-4 py-3">
+                    <div key={f.label} className="flex flex-col gap-2 rounded-2xl bg-secondary/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                       <div className="min-w-0">
                         <dt className="text-xs text-muted-foreground">{f.label}</dt>
                         <dd className="truncate font-semibold">{f.value}</dd>
@@ -271,11 +281,13 @@ function CheckoutPage() {
                 </dl>
                 <label className="block">
                   <Label>Transaction ID / Reference Number</Label>
+                  <p className="mb-2 text-xs text-muted-foreground">Enter the reference shown in your bank transfer receipt.</p>
                   <input name="transaction_id" className={input} />
                   <Err msg={errors.transaction_id} />
                 </label>
                 <label className="block cursor-pointer">
-                  <Label>Payment Screenshot</Label>
+                  <Label>3. Payment Screenshot</Label>
+                  <p className="mb-2 text-xs text-muted-foreground">Upload a clear image of your payment receipt (maximum 5 MB).</p>
                   <span className="flex items-center gap-3 rounded-2xl border border-dashed border-input bg-background px-5 py-4 text-sm text-muted-foreground">
                     {fileName ? <CheckCircle2 className="h-5 w-5 text-primary" /> : <Upload className="h-5 w-5" />}
                     <span className="truncate">{fileName || "Tap to upload (image, max 5 MB)"}</span>
@@ -283,10 +295,15 @@ function CheckoutPage() {
                   <input name="screenshot" type="file" accept="image/*" className="sr-only" onChange={(e) => setFileName(e.target.files?.[0]?.name ?? "")} />
                   <Err msg={errors.screenshot} />
                 </label>
-                {errors.form && <p className="text-sm text-destructive">{errors.form}</p>}
-                <button type="submit" disabled={loading} className="w-full rounded-full bg-gradient-to-r from-primary to-primary/70 px-6 py-4 font-bold text-primary-foreground shadow-lg shadow-primary/20 transition hover:opacity-95 disabled:opacity-70">
-                  {loading ? "Submitting…" : "Submit Payment for Verification"}
-                </button>
+                {errors.form && <p role="alert" aria-live="polite" className="rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm font-medium text-destructive">{errors.form} If the problem continues, please check your connection and try again.</p>}
+                <div>
+                  <p className="mb-3 text-sm font-semibold">4. Submit Registration</p>
+                  <button type="submit" disabled={loading} className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary/70 px-6 py-4 font-bold text-primary-foreground shadow-lg shadow-primary/20 transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-70">
+                    {loading ? "Submitting Registration…" : "Submit Registration"}
+                    {!loading && <ArrowRight className="h-4 w-4" />}
+                  </button>
+                  <p className="mt-2 text-xs text-muted-foreground">Your details and payment screenshot will be sent for registration review.</p>
+                </div>
               </form>
             )}
 
