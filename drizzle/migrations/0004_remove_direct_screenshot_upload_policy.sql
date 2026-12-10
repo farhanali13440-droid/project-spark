@@ -1,1 +1,0 @@
-DROP POLICY IF EXISTS "Anyone can upload screenshots" ON storage.objects;

@@ -1,6 +1,6 @@
-export const WEBINAR_START = "2026-11-24T20:00:00+05:00";
-export const WEBINAR_END = "2026-11-24T21:00:00+05:00";
-export const WEBINAR_DATE_LABEL = "Tuesday, 24 November 2026";
+export const WEBINAR_START = "2026-12-27T20:00:00+05:00";
+export const WEBINAR_END = "2026-12-27T21:00:00+05:00";
+export const WEBINAR_DATE_LABEL = "Sunday, 27 December 2026";
 export const WEBINAR_TIME_LABEL = "8:00 PM – 9:00 PM (Pakistan time)";
 
 export function getWebinarCountdown(now: number) {
