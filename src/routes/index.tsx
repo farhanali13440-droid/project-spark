@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Activity, ArrowRight, Baby, CheckCircle2, ChevronDown, FlaskConical, HeartPulse, HelpCircle, MessageCircleQuestion, MonitorPlay, Sparkles, Stethoscope, Users, Wheat } from "lucide-react";
 import logoAsset from "@/assets/academy-logo.jpg.asset.json";
 import speakingAsset from "@/assets/dr-adeel-speaking.jpg.asset.json";
+import heroSplitAsset from "@/assets/healing-hive-hero-split.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { PAYMENT_AMOUNT } from "@/lib/payment-config";
 import { WebinarSchedule } from "@/components/WebinarSchedule";
@@ -67,8 +68,8 @@ function Index() {
     {/* 1. Hero */}
     <section className="border-b border-border bg-gradient-to-br from-background via-background to-secondary/60">
       <div className="mx-auto max-w-6xl px-5 py-8 sm:py-11">
-        <div className="grid items-center gap-7 lg:grid-cols-[1fr_0.9fr] lg:gap-12">
-          <div>
+        <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="min-w-0">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary sm:text-sm"><MonitorPlay className="h-4 w-4" />EXCLUSIVE HEALTH EDUCATION WEBINAR</p>
             <h1 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Understand Your Health and Make More Informed Decisions</h1>
             <p className="mt-3 max-w-xl text-base text-muted-foreground sm:text-lg">Explore important health topics, understand complex health concerns, and learn what questions to discuss with healthcare professionals.</p>
@@ -77,8 +78,7 @@ function Index() {
             <div className="mt-3 flex max-w-3xl flex-wrap gap-x-4 gap-y-2">
               {["Cancer & Digestive Disorders", "PCOS & Autism", "Food Allergy & Heavy Metal Testing", "When Doctors Haven't Found the Answers"].map(item => <span key={item} className="flex items-center gap-2 text-sm font-semibold"><CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />{item}</span>)}
             </div>
-          </div>
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+          <div className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
             <div className="rounded-xl bg-secondary/60 p-4">
               <WebinarSchedule centered />
             </div>
@@ -88,6 +88,17 @@ function Index() {
               <Cta className="mt-4 w-full">Register Now for PKR 499</Cta>
               <p className="mt-3 text-sm text-muted-foreground">Button par click karein aur apni registration complete karein.</p>
             </div>
+          </div>
+          </div>
+          <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <img
+              src={heroSplitAsset.url}
+              alt="A confident, healthy woman alongside a woman feeling unwell and confused"
+              width={1365}
+              height={768}
+              fetchPriority="high"
+              className="block h-auto w-full object-contain"
+            />
           </div>
         </div>
       </div>

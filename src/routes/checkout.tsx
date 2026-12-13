@@ -294,7 +294,11 @@ function CheckoutPage() {
                   </span>
                   <input name="screenshot" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" className="sr-only" onChange={(e) => {
                     setFileName(e.target.files?.[0]?.name ?? "");
-                    setErrors((current) => ({ ...current, screenshot: undefined }));
+                    setErrors((current) => {
+                      const next = { ...current };
+                      delete next.screenshot;
+                      return next;
+                    });
                   }} />
                   <Err msg={errors.screenshot} />
                 </label>
