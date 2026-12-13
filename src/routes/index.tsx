@@ -4,12 +4,12 @@ import { Activity, ArrowRight, Baby, CheckCircle2, ChevronDown, FlaskConical, He
 import logoAsset from "@/assets/academy-logo.jpg.asset.json";
 import speakingAsset from "@/assets/dr-adeel-speaking.jpg.asset.json";
 import heroSplitAsset from "@/assets/healing-hive-hero-split.png.asset.json";
-import cancerCardAsset from "@/assets/card-1-cancer.png.asset.json";
+import cancerCardAsset from "@/assets/card-1-cancer-v2.png.asset.json";
 import digestiveCardAsset from "@/assets/card-2-digestive.png.asset.json";
 import noAnswersCardAsset from "@/assets/card-3-no-answers.png.asset.json";
-import autismCardAsset from "@/assets/card-4-autism.png.asset.json";
-import pcosCardAsset from "@/assets/card-5-pcos.png.asset.json";
-import foodAllergyCardAsset from "@/assets/card-6-food-allergy.png.asset.json";
+import autismCardAsset from "@/assets/card-4-autism-v2.png.asset.json";
+import pcosCardAsset from "@/assets/card-5-pcos-v2.png.asset.json";
+import foodAllergyCardAsset from "@/assets/card-6-food-allergy-v2.png.asset.json";
 import heavyMetalCardAsset from "@/assets/card-7-heavy-metal.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { PAYMENT_AMOUNT } from "@/lib/payment-config";
