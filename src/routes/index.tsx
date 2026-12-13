@@ -102,6 +102,17 @@ function Index() {
       </div>
     </section>
 
+    {/* 2. Why attend */}
+    <section className="py-14 sm:py-16"><div className="mx-auto max-w-6xl px-5">
+      <SectionHead label="WHY THIS WEBINAR MATTERS" title="Understand Health Topics with More Clarity" text="Health information can feel confusing. This webinar brings important topics together in one educational session, helping you understand key ideas and prepare better questions for healthcare professionals." />
+      <p className="mt-3 text-center text-sm font-medium text-primary">Har topic ko asan aur clear tareeqay se samjhaya jayega.</p>
+      <div className="mt-8 grid gap-4 md:grid-cols-3">{[
+        { icon: Stethoscope, title: "Understand Important Health Topics", text: "Explore a range of health subjects and learn the key points in clear, simple language." },
+        { icon: FlaskConical, title: "Learn About Health Testing", text: "Understand basic information about food allergy and heavy metal testing, including why context matters." },
+        { icon: Sparkles, title: "Ask More Informed Questions", text: "Build your understanding and prepare questions to discuss with qualified healthcare professionals." },
+      ].map(({ icon: Icon, title, text }) => <div key={title} className="rounded-lg border border-border bg-card p-5"><Icon className="h-6 w-6 text-primary" /><h3 className="mt-3 font-bold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{text}</p></div>)}</div>
+    </div></section>
+
     <section className="border-b border-border py-10 sm:py-12">
       <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
         <div className="mx-auto w-full max-w-xl rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
@@ -130,17 +141,6 @@ function Index() {
         </div>
       </div>
     </section>
-
-    {/* 2. Why attend */}
-    <section className="py-14 sm:py-16"><div className="mx-auto max-w-6xl px-5">
-      <SectionHead label="WHY THIS WEBINAR MATTERS" title="Understand Health Topics with More Clarity" text="Health information can feel confusing. This webinar brings important topics together in one educational session, helping you understand key ideas and prepare better questions for healthcare professionals." />
-      <p className="mt-3 text-center text-sm font-medium text-primary">Har topic ko asan aur clear tareeqay se samjhaya jayega.</p>
-      <div className="mt-8 grid gap-4 md:grid-cols-3">{[
-        { icon: Stethoscope, title: "Understand Important Health Topics", text: "Explore a range of health subjects and learn the key points in clear, simple language." },
-        { icon: FlaskConical, title: "Learn About Health Testing", text: "Understand basic information about food allergy and heavy metal testing, including why context matters." },
-        { icon: Sparkles, title: "Ask More Informed Questions", text: "Build your understanding and prepare questions to discuss with qualified healthcare professionals." },
-      ].map(({ icon: Icon, title, text }) => <div key={title} className="rounded-lg border border-border bg-card p-5"><Icon className="h-6 w-6 text-primary" /><h3 className="mt-3 font-bold">{title}</h3><p className="mt-2 text-sm text-muted-foreground">{text}</p></div>)}</div>
-    </div></section>
 
     {/* 3. What you'll discover */}
     <section id="learn" className="bg-secondary/50 py-14 sm:py-16"><div className="mx-auto max-w-6xl px-5">

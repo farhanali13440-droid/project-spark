@@ -14,4 +14,4 @@
 - Use the shared schedule component's compact variant for the hero, keeping other schedule instances unchanged so all countdowns share the same target.
 - Admin registration reads, reviews and private screenshots use the authenticated browser client with database-enforced admin policies; profile data is self-scoped and never grants roles.
 - Checkout submissions and payment screenshot uploads run through a validated server function so no public client upload policy is exposed on storage.
-- Keep hero text before its full-ratio image in DOM order, with the registration card in a separate section immediately after the hero, so mobile reads content, image, then registration.
+- Keep hero text before its full-ratio image in DOM order, with the separate registration section after Why Attend, so the homepage reads hero, Why Attend, registration, then the remaining sections.
