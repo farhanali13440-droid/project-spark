@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { Activity, ArrowRight, Baby, CheckCircle2, ChevronDown, FlaskConical, HeartPulse, HelpCircle, MessageCircleQuestion, MonitorPlay, Sparkles, Stethoscope, Users, Wheat } from "lucide-react";
 import logoAsset from "@/assets/academy-logo.jpg.asset.json";
 import speakingAsset from "@/assets/dr-adeel-speaking.jpg.asset.json";
-import heroSplitAsset from "@/assets/healing-hive-hero-split.png.asset.json";
+import heroSplitAsset from "@/assets/healing-hive-hero-split-male.png.asset.json";
 import cancerCardAsset from "@/assets/card-1-cancer-v2.png.asset.json";
 import digestiveCardAsset from "@/assets/card-2-digestive.png.asset.json";
 import noAnswersCardAsset from "@/assets/card-3-no-answers.png.asset.json";
@@ -75,7 +75,7 @@ function Index() {
     {/* 1. Hero */}
     <section className="border-b border-border bg-gradient-to-br from-background via-background to-secondary/60">
       <div className="mx-auto max-w-7xl px-5 py-6 sm:py-8 lg:py-8">
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-8">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary sm:text-sm"><MonitorPlay className="h-4 w-4" />EXCLUSIVE HEALTH EDUCATION WEBINAR</p>
             <h1 className="mt-2 max-w-2xl font-display text-3xl font-bold leading-[1.1] sm:text-4xl lg:text-[2.5rem]">Understand Your Health and Make More Informed Decisions</h1>
@@ -91,11 +91,11 @@ function Index() {
           <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
             <img
               src={heroSplitAsset.url}
-              alt="A confident, healthy woman alongside a woman feeling unwell and confused"
-              width={1365}
-              height={768}
+              alt="A confident, smiling man alongside a man feeling unwell and confused"
+              width={1672}
+              height={941}
               fetchPriority="high"
-              className="block h-auto w-full object-contain"
+              className="block aspect-video w-full object-cover object-top lg:aspect-[1.5]"
             />
           </div>
         </div>
