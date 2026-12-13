@@ -67,8 +67,8 @@ function Index() {
 
     {/* 1. Hero */}
     <section className="border-b border-border bg-gradient-to-br from-background via-background to-secondary/60">
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:py-11">
-        <div className="grid items-center gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14 lg:py-16">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary sm:text-sm"><MonitorPlay className="h-4 w-4" />EXCLUSIVE HEALTH EDUCATION WEBINAR</p>
             <h1 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Understand Your Health and Make More Informed Decisions</h1>
@@ -78,17 +78,6 @@ function Index() {
             <div className="mt-3 flex max-w-3xl flex-wrap gap-x-4 gap-y-2">
               {["Cancer & Digestive Disorders", "PCOS & Autism", "Food Allergy & Heavy Metal Testing", "When Doctors Haven't Found the Answers"].map(item => <span key={item} className="flex items-center gap-2 text-sm font-semibold"><CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />{item}</span>)}
             </div>
-          <div className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
-            <div className="rounded-xl bg-secondary/60 p-4">
-              <WebinarSchedule centered />
-            </div>
-            <div className="mt-5 text-center">
-              <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">WEBINAR REGISTRATION</p>
-              <p className="mt-1 font-display text-4xl font-bold text-primary">PKR 499</p>
-              <Cta className="mt-4 w-full">Register Now for PKR 499</Cta>
-              <p className="mt-3 text-sm text-muted-foreground">Button par click karein aur apni registration complete karein.</p>
-            </div>
-          </div>
           </div>
           <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
             <img
@@ -99,6 +88,22 @@ function Index() {
               fetchPriority="high"
               className="block h-auto w-full object-contain"
             />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section className="border-b border-border py-10 sm:py-12">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+          <div className="rounded-xl bg-secondary/60 p-4">
+            <WebinarSchedule centered />
+          </div>
+          <div className="mt-5 text-center">
+            <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">WEBINAR REGISTRATION</p>
+            <p className="mt-1 font-display text-4xl font-bold text-primary">PKR 499</p>
+            <Cta className="mt-4 w-full">Register Now for PKR 499</Cta>
+            <p className="mt-3 text-sm text-muted-foreground">Button par click karein aur apni registration complete karein.</p>
           </div>
         </div>
       </div>

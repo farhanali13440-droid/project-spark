@@ -13,4 +13,4 @@
 - Keep webinar schedule and countdown calculations in a shared timezone-explicit configuration; initialize the ticking clock after hydration to avoid server/client mismatches.
 - Admin registration reads, reviews and private screenshots use the authenticated browser client with database-enforced admin policies; profile data is self-scoped and never grants roles.
 - Checkout submissions and payment screenshot uploads run through a validated server function so no public client upload policy is exposed on storage.
-- Keep homepage hero copy and its registration card together before the full-ratio image in DOM order so desktop columns stack content-first on mobile.
+- Keep hero text before its full-ratio image in DOM order, with the registration card in a separate section immediately after the hero, so mobile reads content, image, then registration.
