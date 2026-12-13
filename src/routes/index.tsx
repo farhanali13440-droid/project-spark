@@ -5,7 +5,7 @@ import logoAsset from "@/assets/academy-logo.jpg.asset.json";
 import speakingAsset from "@/assets/dr-adeel-speaking.jpg.asset.json";
 import heroSplitAsset from "@/assets/healing-hive-hero-split-male.png.asset.json";
 import cancerCardAsset from "@/assets/card-1-cancer-v2.png.asset.json";
-import digestiveCardAsset from "@/assets/card-2-digestive.png.asset.json";
+import digestiveCardAsset from "@/assets/card-2-digestive-male.png.asset.json";
 import noAnswersCardAsset from "@/assets/card-3-no-answers.png.asset.json";
 import autismCardAsset from "@/assets/card-4-autism-v2.png.asset.json";
 import pcosCardAsset from "@/assets/card-5-pcos-v2.png.asset.json";
