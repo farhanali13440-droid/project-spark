@@ -85,6 +85,8 @@ function Index() {
             <div className="mt-3 flex max-w-3xl flex-wrap gap-x-4 gap-y-2">
               {["Cancer & Digestive Disorders", "PCOS & Autism", "Food Allergy & Heavy Metal Testing", "When Doctors Haven't Found the Answers"].map(item => <span key={item} className="flex items-center gap-2 text-sm font-semibold"><CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />{item}</span>)}
             </div>
+            <WebinarSchedule compact />
+            <Cta className="mt-5 w-full sm:w-auto">Register Now for PKR 499</Cta>
           </div>
           <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
             <img
