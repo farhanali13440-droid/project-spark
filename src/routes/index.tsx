@@ -4,6 +4,13 @@ import { Activity, ArrowRight, Baby, CheckCircle2, ChevronDown, FlaskConical, He
 import logoAsset from "@/assets/academy-logo.jpg.asset.json";
 import speakingAsset from "@/assets/dr-adeel-speaking.jpg.asset.json";
 import heroSplitAsset from "@/assets/healing-hive-hero-split.png.asset.json";
+import cancerCardAsset from "@/assets/card-1-cancer.png.asset.json";
+import digestiveCardAsset from "@/assets/card-2-digestive.png.asset.json";
+import noAnswersCardAsset from "@/assets/card-3-no-answers.png.asset.json";
+import autismCardAsset from "@/assets/card-4-autism.png.asset.json";
+import pcosCardAsset from "@/assets/card-5-pcos.png.asset.json";
+import foodAllergyCardAsset from "@/assets/card-6-food-allergy.png.asset.json";
+import heavyMetalCardAsset from "@/assets/card-7-heavy-metal.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { PAYMENT_AMOUNT } from "@/lib/payment-config";
 import { WebinarSchedule } from "@/components/WebinarSchedule";
@@ -124,14 +131,14 @@ function Index() {
     <section id="learn" className="bg-secondary/50 py-14 sm:py-16"><div className="mx-auto max-w-6xl px-5">
       <SectionHead label="WHAT YOU'LL DISCOVER" title="Explore 7 Important Health Topics" text="Get a clear introduction to each topic and learn what questions may be useful to discuss with a healthcare professional." />
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[
-        { icon: HeartPulse, title: "Cancer", text: "Explore key health information and important questions around cancer." },
-        { icon: Activity, title: "Digestive Disorders", text: "Learn about common digestive health concerns and why ongoing symptoms need proper attention." },
-        { icon: HelpCircle, title: "When Doctors Haven't Found the Answers", text: "Consider ways to approach unresolved health concerns and prepare questions for further discussion." },
-        { icon: Baby, title: "Autism", text: "Learn basic information about autism and developmental health." },
-        { icon: Sparkles, title: "PCOS", text: "Understand the basics of polycystic ovary syndrome (PCOS) and women's health." },
-        { icon: Wheat, title: "Food Allergy Testing", text: "Explore what food allergy testing is and why choosing suitable tests matters." },
-        { icon: FlaskConical, title: "Heavy Metal Testing", text: "Learn the basics of heavy metal testing and why results need the right context." },
-      ].map(({ icon: Icon, title, text }, i) => <div key={title} className="rounded-lg border border-border bg-card p-5"><div className="flex items-center justify-between"><span className="font-display text-xl font-bold text-primary">{String(i + 1).padStart(2, "0")}</span><Icon className="h-5 w-5 text-primary" /></div><h3 className="mt-3 font-display text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></div>)}</div>
+        { icon: HeartPulse, image: cancerCardAsset, title: "Cancer", text: "Explore key health information and important questions around cancer." },
+        { icon: Activity, image: digestiveCardAsset, title: "Digestive Disorders", text: "Learn about common digestive health concerns and why ongoing symptoms need proper attention." },
+        { icon: HelpCircle, image: noAnswersCardAsset, title: "When Doctors Haven't Found the Answers", text: "Consider ways to approach unresolved health concerns and prepare questions for further discussion." },
+        { icon: Baby, image: autismCardAsset, title: "Autism", text: "Learn basic information about autism and developmental health." },
+        { icon: Sparkles, image: pcosCardAsset, title: "PCOS", text: "Understand the basics of polycystic ovary syndrome (PCOS) and women's health." },
+        { icon: Wheat, image: foodAllergyCardAsset, title: "Food Allergy Testing", text: "Explore what food allergy testing is and why choosing suitable tests matters." },
+        { icon: FlaskConical, image: heavyMetalCardAsset, title: "Heavy Metal Testing", text: "Learn the basics of heavy metal testing and why results need the right context." },
+      ].map(({ icon: Icon, image, title, text }, i) => <div key={title} className="rounded-lg border border-border bg-card p-5"><img src={image.url} alt={title} width={1672} height={941} loading="lazy" className="mb-5 aspect-video w-full rounded-lg object-cover" /><div className="flex items-center justify-between"><span className="font-display text-xl font-bold text-primary">{String(i + 1).padStart(2, "0")}</span><Icon className="h-5 w-5 text-primary" /></div><h3 className="mt-3 font-display text-lg font-bold">{title}</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p></div>)}</div>
       <div className="mt-8 text-center"><Cta>Register Now for PKR 499</Cta></div>
     </div></section>
 
