@@ -101,8 +101,8 @@ function Index() {
     </section>
 
     <section className="border-b border-border py-10 sm:py-12">
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="mx-auto max-w-xl rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+        <div className="mx-auto w-full max-w-xl rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
           <div className="rounded-xl bg-secondary/60 p-4">
             <WebinarSchedule centered />
           </div>
@@ -112,6 +112,19 @@ function Index() {
             <Cta className="mt-4 w-full">Register Now for PKR 499</Cta>
             <p className="mt-3 text-sm text-muted-foreground">Button par click karein aur apni registration complete karein.</p>
           </div>
+        </div>
+        <div className="min-w-0">
+          <h2 className="font-display text-3xl font-bold leading-tight sm:text-4xl">Join the Webinar with Dr. Adeel Anwar</h2>
+          <ul className="mt-6 space-y-4 text-sm leading-relaxed sm:text-base">
+            {[
+              "Live educational webinar with Dr. Adeel Anwar.",
+              "Explore 7 important health topics: Cancer, Digestive Disorders, When Doctors Haven't Found the Answers, Autism, PCOS, Food Allergy Testing, Heavy Metal Testing.",
+              `${WEBINAR_DATE_LABEL}, ${WEBINAR_TIME_LABEL}.`,
+              "Webinar registration: PKR 499.",
+              "After submitting your registration, use the community button to open the community page and join the WhatsApp community.",
+            ].map(item => <li key={item} className="flex items-start gap-3"><CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-primary" /><span>{item}</span></li>)}
+          </ul>
+          <Cta className="mt-7 w-full sm:w-auto">Register Now for PKR 499</Cta>
         </div>
       </div>
     </section>
