@@ -74,19 +74,19 @@ function Index() {
 
     {/* 1. Hero */}
     <section className="border-b border-border bg-gradient-to-br from-background via-background to-secondary/60">
-      <div className="mx-auto max-w-6xl px-5 py-10 sm:py-14 lg:py-16">
-        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-10">
+      <div className="mx-auto max-w-7xl px-5 py-6 sm:py-8 lg:py-8">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-primary sm:text-sm"><MonitorPlay className="h-4 w-4" />EXCLUSIVE HEALTH EDUCATION WEBINAR</p>
-            <h1 className="mt-3 max-w-2xl font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Understand Your Health and Make More Informed Decisions</h1>
-            <p className="mt-3 max-w-xl text-base text-muted-foreground sm:text-lg">Explore important health topics, understand complex health concerns, and learn what questions to discuss with healthcare professionals.</p>
+            <h1 className="mt-2 max-w-2xl font-display text-3xl font-bold leading-[1.1] sm:text-4xl lg:text-[2.5rem]">Understand Your Health and Make More Informed Decisions</h1>
+            <p className="mt-2 max-w-xl text-base leading-relaxed text-muted-foreground">Explore important health topics, understand complex health concerns, and learn what questions to discuss with healthcare professionals.</p>
             <p className="mt-2 text-sm font-medium text-primary">Sehat ke sawalon ke clear jawab, asan alfaaz mein samjhein.</p>
-            <p className="mt-5 font-bold">IN THIS WEBINAR, WE'LL EXPLORE:</p>
-            <div className="mt-3 flex max-w-3xl flex-wrap gap-x-4 gap-y-2">
+            <p className="mt-3 font-bold">IN THIS WEBINAR, WE'LL EXPLORE:</p>
+            <div className="mt-2 flex max-w-3xl flex-wrap gap-x-4 gap-y-2">
               {["Cancer & Digestive Disorders", "PCOS & Autism", "Food Allergy & Heavy Metal Testing", "When Doctors Haven't Found the Answers"].map(item => <span key={item} className="flex items-center gap-2 text-sm font-semibold"><CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />{item}</span>)}
             </div>
             <WebinarSchedule compact />
-            <Cta className="mt-5 w-full sm:w-auto">Register Now for PKR 499</Cta>
+            <Cta className="mt-3 w-full sm:w-auto">Register Now for PKR 499</Cta>
           </div>
           <div className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
             <img
