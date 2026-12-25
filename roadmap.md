@@ -3,6 +3,6 @@
 - [x] Check the added displays on desktop and mobile.
 - [x] Expand email/password admin access with an editable profile.
 - [x] Show every submitted registration field, screenshot, status and review notes with search and filters.
-- [ ] Verify authenticated registration review and profile updates — blocked until the owner creates and confirms the first admin account; no auth users exist.
+- [ ] Verify the owner’s authenticated profile updates — waiting for the owner to sign in; registration viewing was checked with a temporary test admin.
 - [x] Save the first checkout step securely and show details-only registrations in admin without duplicating payment submissions.
-- [ ] Verify first-step capture, payment reconciliation, and admin details-only view.
+- [x] Verify first-step capture, payment reconciliation, admin details-only view, and privacy on desktop and mobile.

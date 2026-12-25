@@ -15,3 +15,5 @@
 - Admin registration reads, reviews and private screenshots use the authenticated browser client with database-enforced admin policies; profile data is self-scoped and never grants roles.
 - Checkout submissions and payment screenshot uploads run through a validated server function so no public client upload policy is exposed on storage.
 - Keep hero text before its full-ratio image in DOM order, with the separate registration section after Why Attend, so the homepage reads hero, Why Attend, registration, then the remaining sections.
+
+- Store first-step checkout details in registration_leads, with server-verified hashed capability credentials; link payments to the lead and merge out completed leads in admin so visitors cannot access others’ details and each checkout submission appears once.

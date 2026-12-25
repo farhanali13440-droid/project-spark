@@ -43,6 +43,13 @@
       "when": 1798178309228,
       "tag": "0005_capture_checkout_details",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798178742043,
+      "tag": "0006_restrict_registration_lead_grants",
+      "breakpoints": true
     }
   ]
 }
