@@ -15,7 +15,8 @@ import {
   Video,
   Wallet,
 } from "lucide-react";
-import { submitPaymentRegistration } from "@/lib/checkout.functions";
+import { useMutation } from "@tanstack/react-query";
+import { saveRegistrationDetails, submitPaymentRegistration } from "@/lib/checkout.functions";
 import { PAYMENT_AMOUNT, PAYMENT_METHODS } from "@/lib/payment-config";
 import { WebinarSchedule } from "@/components/WebinarSchedule";
 import { track, markRegistrationComplete, WEBINAR_VALUE, WEBINAR_NAME } from "@/lib/meta-pixel";
@@ -77,6 +78,9 @@ function CheckoutPage() {
   const [loading, setLoading] = useState(false);
   const [fileName, setFileName] = useState("");
   const submitRegistration = useServerFn(submitPaymentRegistration);
+  const saveDetails = useServerFn(saveRegistrationDetails);
+  const detailsMutation = useMutation({ mutationFn: saveDetails });
+  const [leadCredentials, setLeadCredentials] = useState<{ id: string; token: string } | null>(null);
 
   useEffect(() => {
     void track("InitiateCheckout", { ...WEBINAR_VALUE, content_name: WEBINAR_NAME, content_type: "product" });
@@ -91,7 +95,7 @@ function CheckoutPage() {
     }
   }, []);
 
-  function onDetails(e: FormEvent<HTMLFormElement>) {
+  async function onDetails(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const res = detailsSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
     if (!res.success) {
@@ -102,6 +106,12 @@ function CheckoutPage() {
     }
     setErrors({});
     setDetails(res.data);
+    const credentials = leadCredentials ?? { id: crypto.randomUUID(), token: crypto.randomUUID() };
+    setLeadCredentials(credentials);
+    try {
+      const result = await detailsMutation.mutateAsync({ data: { ...res.data, ...credentials } });
+      if (!result.ok) { setErrors({ form: result.error ?? "Could not save your details. Please try again." }); return; }
+    } catch { setErrors({ form: "Could not save your details. Please try again." }); return; }
     setStep(2);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -130,6 +140,10 @@ function CheckoutPage() {
     payload.set("method", res.data.method);
     payload.set("transaction_id", res.data.transaction_id);
     payload.set("screenshot", file);
+    if (leadCredentials) {
+      payload.set("lead_id", leadCredentials.id);
+      payload.set("lead_token", leadCredentials.token);
+    }
 
     let result: { ok: true } | { ok: false; error: string };
     try {
@@ -242,8 +256,9 @@ function CheckoutPage() {
                   <Label optional>What would you most like to learn?</Label>
                   <textarea name="learn_goal" rows={3} defaultValue={details?.learn_goal} className={`${input} rounded-2xl`} />
                 </label>
-                <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary/70 px-6 py-4 font-bold uppercase tracking-wide text-primary-foreground shadow-lg shadow-primary/20 transition hover:opacity-95">
-                  Continue to Payment <ArrowRight className="h-4 w-4" />
+                <Err msg={errors.form} />
+                <button type="submit" disabled={detailsMutation.isPending} className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-primary/70 px-6 py-4 font-bold uppercase tracking-wide text-primary-foreground shadow-lg shadow-primary/20 transition hover:opacity-95">
+                  {detailsMutation.isPending ? "Saving details…" : "Continue to Payment"} <ArrowRight className="h-4 w-4" />
                 </button>
               </form>
             ) : (

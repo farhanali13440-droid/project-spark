@@ -25,6 +25,7 @@ export type Database = {
           id: string
           learn_goal: string | null
           method: string
+          registration_lead_id: string | null
           reviewed_at: string | null
           screenshot_path: string
           status: string
@@ -42,6 +43,7 @@ export type Database = {
           id?: string
           learn_goal?: string | null
           method: string
+          registration_lead_id?: string | null
           reviewed_at?: string | null
           screenshot_path: string
           status?: string
@@ -58,13 +60,22 @@ export type Database = {
           id?: string
           learn_goal?: string | null
           method?: string
+          registration_lead_id?: string | null
           reviewed_at?: string | null
           screenshot_path?: string
           status?: string
           transaction_id?: string
           whatsapp?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "payments_registration_lead_id_fkey"
+            columns: ["registration_lead_id"]
+            isOneToOne: false
+            referencedRelation: "registration_leads"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -82,6 +93,40 @@ export type Database = {
           created_at?: string
           display_name?: string
           id?: string
+        }
+        Relationships: []
+      }
+      registration_leads: {
+        Row: {
+          city: string
+          created_at: string
+          email: string
+          full_name: string
+          id: string
+          learn_goal: string | null
+          token_hash: string
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          city: string
+          created_at?: string
+          email: string
+          full_name: string
+          id: string
+          learn_goal?: string | null
+          token_hash: string
+          whatsapp: string
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          email?: string
+          full_name?: string
+          id?: string
+          learn_goal?: string | null
+          token_hash?: string
+          whatsapp?: string
         }
         Relationships: []
       }

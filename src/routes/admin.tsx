@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { RegistrationDetail, formatDate } from "@/components/RegistrationDetail";
-import { filterRegistrations, registrationSummary, type Registration, type RegistrationFilter } from "@/lib/admin-registrations";
+import { filterRegistrations, registrationSummary, mergeRegistrations, type RegistrationLead, type Registration, type RegistrationFilter } from "@/lib/admin-registrations";
 import logoAsset from "@/assets/academy-logo.jpg.asset.json";
 
 export const Route = createFileRoute("/admin")({
@@ -88,13 +88,22 @@ function Dashboard({ userId, email }: { userId: string; email: string }) {
   } });
   const registrations = useQuery({ queryKey: ["admin-registrations", userId], enabled: role.data === true, queryFn: async () => {
     const rows: Registration[] = [];
-    for (let offset = 0; ; offset += 1000) {
+    for (let offset = 0; ; ) {
       const { data, error } = await supabase.from("payments").select("*").order("created_at", { ascending: false }).order("id").range(offset, offset + 999);
       if (error) throw error;
       rows.push(...data);
-      if (data.length < 1000) break;
+      if (!data.length) break;
+      offset += data.length;
     }
-    return rows;
+    const leads: RegistrationLead[] = [];
+    for (let offset = 0; ; ) {
+      const { data, error } = await supabase.from("registration_leads").select("id,full_name,whatsapp,email,city,learn_goal,created_at").order("created_at", { ascending: false }).order("id").range(offset, offset + 999);
+      if (error) throw error;
+      if (!data.length) break;
+      leads.push(...data);
+      offset += data.length;
+    }
+    return mergeRegistrations(rows, leads);
   }, refetchInterval: 30000 });
   const profile = useQuery({ queryKey: ["admin-profile", userId], enabled: role.data === true, queryFn: async () => {
     const { data, error } = await supabase.from("profiles").select("display_name").eq("id", userId).maybeSingle();
@@ -110,6 +119,7 @@ function Dashboard({ userId, email }: { userId: string; email: string }) {
     await navigate({ to: "/admin", replace: true });
   }
   async function review(id: string, status: string, note: string) {
+    if (registrations.data?.find((row) => row.id === id)?.status === "incomplete") throw new Error("No payment submitted");
     const { data, error } = await supabase.from("payments").update({ status, admin_note: note.trim() || null, reviewed_at: new Date().toISOString() }).eq("id", id).select("id").single();
     if (error || !data) throw error ?? new Error("Review not saved");
     await queryClient.invalidateQueries({ queryKey: ["admin-registrations", userId] });
@@ -133,12 +143,12 @@ function Dashboard({ userId, email }: { userId: string; email: string }) {
         { label: "Approved payments", value: `PKR ${summary.approvedAmount.toLocaleString()}`, icon: ShieldCheck },
       ].map(({ label, value, icon: Icon }) => <div key={label} className="rounded-lg border border-border bg-card p-4"><div className="flex items-start justify-between gap-2"><p className="text-xs text-muted-foreground">{label}</p><Icon className="h-4 w-4 shrink-0 text-primary" /></div><p className="mt-3 break-words text-2xl font-bold tabular-nums">{registrations.isPending ? "–" : value}</p></div>)}</div>
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-        <div className="flex flex-wrap gap-1" role="group" aria-label="Registration status">{(["all", "pending", "approved", "rejected"] as const).map((status) => <Button key={status} variant={filter === status ? "default" : "ghost"} aria-pressed={filter === status} onClick={() => setFilter(status)} className="capitalize">{status === "all" ? "All registrations" : status}</Button>)}</div>
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Registration status">{(["all", "incomplete", "pending", "approved", "rejected"] as const).map((status) => <Button key={status} variant={filter === status ? "default" : "ghost"} aria-pressed={filter === status} onClick={() => setFilter(status)} className="capitalize">{status === "all" ? "All registrations" : status === "incomplete" ? "Details only" : status}</Button>)}</div>
         <div className="relative w-full sm:w-80"><Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" /><input aria-label="Search registrations" placeholder="Search name, email, phone, city…" value={search} onChange={(e) => setSearch(e.target.value)} className={`${field} pl-9`} /></div>
       </div>
       {registrations.isError ? <p role="alert" className="py-10 text-destructive">Could not load registrations. Please refresh to try again.</p> : registrations.isPending ? <p className="py-10 text-muted-foreground">Loading registrations…</p> : <>
         <p className="my-4 text-xs text-muted-foreground">{filtered.length} of {rows.length} registrations · Times in Pakistan time</p>
-        <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-sm"><thead className="bg-secondary/50 text-xs text-muted-foreground"><tr>{["Registrant", "WhatsApp", "City", "Payment", "Status", "Submitted", ""].map((title, i) => <th key={i} className="px-3 py-3 font-semibold">{title}</th>)}</tr></thead><tbody>{filtered.map((row) => <tr key={row.id} className="border-b border-border"><td className="max-w-56 px-3 py-4"><p className="break-words font-semibold">{row.full_name}</p><p className="mt-1 break-words text-xs text-muted-foreground">{row.email || "No email provided"}</p></td><td className="px-3 py-4">{row.whatsapp}</td><td className="max-w-32 break-words px-3 py-4">{row.city || "—"}</td><td className="px-3 py-4"><p className="font-semibold">PKR {row.amount}</p><p className="mt-1 max-w-36 break-words font-mono text-xs text-muted-foreground">{row.transaction_id}</p></td><td className="px-3 py-4"><span className={`inline-flex items-center gap-1.5 text-xs font-semibold capitalize ${row.status === "rejected" ? "text-destructive" : "text-primary"}`}>{row.status === "pending" ? <Clock3 className="h-3.5 w-3.5" /> : row.status === "approved" ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}{row.status}</span></td><td className="px-3 py-4 text-xs text-muted-foreground">{formatDate(row.created_at)}</td><td className="px-3 py-4"><Button variant="outline" size="sm" onClick={() => setSelected(row)} aria-label={`View registration for ${row.full_name}`}><Eye />View details</Button></td></tr>)}</tbody></table></div>
+        <div className="overflow-x-auto"><table className="w-full min-w-[850px] text-left text-sm"><thead className="bg-secondary/50 text-xs text-muted-foreground"><tr>{["Registrant", "WhatsApp", "City", "Payment", "Status", "Submitted", ""].map((title, i) => <th key={i} className="px-3 py-3 font-semibold">{title}</th>)}</tr></thead><tbody>{filtered.map((row) => <tr key={row.id} className="border-b border-border"><td className="max-w-56 px-3 py-4"><p className="break-words font-semibold">{row.full_name}</p><p className="mt-1 break-words text-xs text-muted-foreground">{row.email || "No email provided"}</p></td><td className="px-3 py-4">{row.whatsapp}</td><td className="max-w-32 break-words px-3 py-4">{row.city || "—"}</td><td className="px-3 py-4"><p className="font-semibold">{row.status === "incomplete" ? "Not submitted" : `PKR ${row.amount}`}</p><p className="mt-1 max-w-36 break-words font-mono text-xs text-muted-foreground">{row.transaction_id}</p></td><td className="px-3 py-4"><span className={`inline-flex items-center gap-1.5 text-xs font-semibold capitalize ${row.status === "rejected" ? "text-destructive" : "text-primary"}`}>{row.status === "pending" || row.status === "incomplete" ? <Clock3 className="h-3.5 w-3.5" /> : row.status === "approved" ? <CheckCircle2 className="h-3.5 w-3.5" /> : <XCircle className="h-3.5 w-3.5" />}{row.status === "incomplete" ? "Details only" : row.status}</span></td><td className="px-3 py-4 text-xs text-muted-foreground">{formatDate(row.created_at)}</td><td className="px-3 py-4"><Button variant="outline" size="sm" onClick={() => setSelected(row)} aria-label={`View registration for ${row.full_name}`}><Eye />View details</Button></td></tr>)}</tbody></table></div>
         {!filtered.length && <p className="py-12 text-center text-muted-foreground">{rows.length ? "No registrations match this search." : "No registrations yet."}</p>}
       </>}
     </div>

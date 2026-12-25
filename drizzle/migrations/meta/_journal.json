@@ -36,6 +36,13 @@
       "when": 1796921929706,
       "tag": "0004_remove_direct_screenshot_upload_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798178309228,
+      "tag": "0005_capture_checkout_details",
+      "breakpoints": true
     }
   ]
 }

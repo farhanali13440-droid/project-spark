@@ -4,3 +4,5 @@
 - [x] Expand email/password admin access with an editable profile.
 - [x] Show every submitted registration field, screenshot, status and review notes with search and filters.
 - [ ] Verify authenticated registration review and profile updates — blocked until the owner creates and confirms the first admin account; no auth users exist.
+- [x] Save the first checkout step securely and show details-only registrations in admin without duplicating payment submissions.
+- [ ] Verify first-step capture, payment reconciliation, and admin details-only view.

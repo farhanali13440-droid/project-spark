@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { registrationDetailsSchema, leadCredentialsSchema } from "@/lib/registration-details";
 
 const ALLOWED_IMAGE_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -21,6 +22,21 @@ const checkoutPayloadSchema = z.object({
   method: z.enum(["bank"]),
   transaction_id: z.string().trim().min(3).max(100),
 });
+
+export const saveRegistrationDetails = createServerFn({ method: "POST" })
+  .inputValidator((data: unknown) => registrationDetailsSchema.extend(leadCredentialsSchema.shape).parse(data))
+  .handler(async ({ data }): Promise<{ ok: boolean; error?: string }> => {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { hashLeadToken } = await import("@/lib/registration-leads.server");
+    const { id, token, learn_goal, ...contact } = data;
+    const details = { ...contact, learn_goal: learn_goal || null };
+    const token_hash = await hashLeadToken(token);
+    const updated = await supabaseAdmin.from("registration_leads").update(details).eq("id", id).eq("token_hash", token_hash).select("id");
+    if (updated.error) return { ok: false, error: "Could not save your details. Please try again." };
+    if (updated.data.length) return { ok: true };
+    const { error } = await supabaseAdmin.from("registration_leads").insert({ id, ...details, token_hash });
+    return error ? { ok: false, error: "Could not save your details. Please try again." } : { ok: true };
+  });
 
 export const submitPaymentRegistration = createServerFn({ method: "POST" })
   .inputValidator((data: unknown) => {
@@ -56,6 +72,18 @@ export const submitPaymentRegistration = createServerFn({ method: "POST" })
     }
 
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const credentials = leadCredentialsSchema.safeParse({ id: data.get("lead_id"), token: data.get("lead_token") });
+    let leadId: string | null = null;
+    if (data.has("lead_id") || data.has("lead_token")) {
+      if (!credentials.success) return { ok: false, error: "Please return to your details and try again." };
+      const { hashLeadToken } = await import("@/lib/registration-leads.server");
+      const { data: lead, error: leadError } = await supabaseAdmin.from("registration_leads").select("id").eq("id", credentials.data.id).eq("token_hash", await hashLeadToken(credentials.data.token)).maybeSingle();
+      if (leadError || !lead) return { ok: false, error: "Please return to your details and try again." };
+      leadId = lead.id;
+      const existing = await supabaseAdmin.from("payments").select("id").eq("registration_lead_id", leadId).maybeSingle();
+      if (existing.error) return { ok: false, error: "Could not submit. Please try again." };
+      if (existing.data) return { ok: true };
+    }
     const path = `${crypto.randomUUID()}.${ext}`;
     const bytes = new Uint8Array(await screenshot.arrayBuffer());
 
@@ -67,6 +95,7 @@ export const submitPaymentRegistration = createServerFn({ method: "POST" })
     }
 
     const { error } = await supabaseAdmin.from("payments").insert({
+      registration_lead_id: leadId,
       full_name: parsed.data.full_name,
       whatsapp: parsed.data.whatsapp,
       email: parsed.data.email,
